@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>fio objetos 3D</title>
+<meta name="claude:search" content="Site de uma marca de objetos impressos em 3D, com catálogo de brinquedos e fidgets, pedidos de peças personalizadas pelo WhatsApp, passo a passo de como encomendar e contato. Um filamento 3D cor de tijolo atravessa a página inteira acompanhando a rolagem e reagindo ao cursor, e termina desenhando o símbolo da marca. Loja, portfólio e landing page de impressão 3D.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A fio imprime objetos em 3D em Imbituba (SC), camada por camada: brinquedos, fidgets e peças sob medida. Peça pelo WhatsApp.">
+<meta property="og:title" content="fio · objetos impressos em 3D">
+<meta property="og:description" content="Brinquedos, fidgets e peças sob medida, impressos camada por camada em Imbituba (SC).">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#B4471F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"fio objetos 3D","description":"Objetos impressos em 3D e peças personalizadas sob encomenda.","address":{"@type":"PostalAddress","addressLocality":"Imbituba","addressRegion":"SC","addressCountry":"BR"},"sameAs":["https://www.instagram.com/fio.objetos3d/"]}</script>
+<style>
+/* VOICE  occasion: a small craft brand, warm and lively, never loud
+   IDEA   the print bed: every section is a layer laid by one continuous filament (the fio symbol)
+   PICTURE the fio symbol as a 3D filament being printed, over flowing layer lines like molten PLA
+   COLOUR papel ground, grafite ink, tijolo accent, areia and sálvia as support (the brand kit)
+   TYPE   Instrument Serif display + DM Sans text, DM Mono for small technical notes
+   LAYOUT laptop: title in the lower left of the hero, object right; phone: title, object, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#F2EDE4,#1A1917);--ink:light-dark(#1F1E1C,#F2EDE4);--ink2:light-dark(#5E5A53,#B9B1A4);--areia:light-dark(#E2D6C3,#2A2824);--tij:light-dark(#B4471F,#D2643A);--tijd:light-dark(#8F3818,#E37A50);--salv:light-dark(#A9B394,#7F8A6B);--line:light-dark(rgba(31,30,28,.16),rgba(242,237,228,.16));--onT:#F7F2EA}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5vw,58px)}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:500 16px/1 'DM Sans',sans-serif;text-decoration:none;border:1.5px solid currentColor;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.solid{background:var(--tij);border-color:var(--tij);color:var(--onT)}.btn.solid:hover{background:var(--tijd);border-color:var(--tijd)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--tij);outline-offset:3px;border-radius:6px}
+.sym{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.note{font:400 13.5px/1.5 'DM Mono',monospace;color:var(--ink2)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:99}.skip:focus{left:12px}
+.wrap{position:relative;z-index:2}
+#fio3d{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+html.anim .rv{translate:0 34px;transition:translate 1.1s cubic-bezier(.16,1,.3,1)}
+html.anim .rv.in{translate:0 0}
+html.anim .card.rv .ph img{scale:.86;transition:scale 1.3s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.2,.8,.2,1)}
+html.anim .card.rv.in .ph img{scale:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#produtos">Pular para os produtos</a>
+
+<style>
+#load{position:fixed;inset:0;z-index:80;background:var(--tij);color:var(--onT);display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
+#load.out{opacity:0;visibility:hidden}
+#load path{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,18px);padding-top:max(12px,env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font:400 32px/1 'Instrument Serif',serif;color:var(--ink)}
+.brand svg{color:var(--tij)}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15.5px;transition:background .2s}
+.nav a:hover{background:var(--areia)}
+.nav .btn{margin-left:8px;min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;place-items:center}
+.burger span{display:block;width:18px;height:1.5px;background:currentColor;margin:4px auto;transition:transform .3s}
+#menu{position:fixed;inset:0;z-index:60;background:var(--tij);color:var(--onT);padding:max(20px,env(safe-area-inset-top,0px)) max(6vw,20px) 32px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+#menu.open{clip-path:circle(150% at calc(100% - 44px) 40px);visibility:visible}
+#menu .mhead{display:flex;justify-content:space-between;align-items:center}
+#menu nav{display:flex;flex-direction:column;margin-top:6vh}
+#menu nav a{font:400 clamp(40px,11vw,64px)/1.15 'Instrument Serif',serif;text-decoration:none;padding:4px 0;border-bottom:1px solid rgba(247,242,234,.25)}
+#menu .mfoot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+#menu .btn{border-color:var(--onT);color:var(--onT)}#menu .btn.solid{background:var(--onT);color:#8F3818}
+.x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--onT);background:transparent;color:var(--onT);font-size:26px;cursor:pointer}
+@media (max-width:860px){.nav{display:none}.burger{display:grid}}
+</style>
+<div id="load" aria-hidden="true"><svg width="120" height="120" viewBox="0 0 40 40" class="sym" stroke-width="2.6"><path pathLength="100" d="M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31"/></svg></div>
+<header class="top" id="top">
+  <a class="brand" href="#inicio" aria-label="fio, início"><svg width="34" height="34" viewBox="0 0 40 40" class="sym" stroke-width="3.2" aria-hidden="true"><path d="M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31"/></svg>fio</a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#produtos">Produtos</a><a href="#sob-medida">Sob medida</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+    <a class="btn solid" data-wa="geral" href="#contato">Chamar no WhatsApp</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</header>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="mhead"><span class="brand" style="color:inherit"><svg width="34" height="34" viewBox="0 0 40 40" class="sym" stroke-width="3.2" aria-hidden="true" style="color:inherit"><path d="M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31"/></svg>fio</span><button class="x" id="close" aria-label="Fechar menu">×</button></div>
+  <nav aria-label="Seções"><a href="#produtos">Produtos</a><a href="#sob-medida">Sob medida</a><a href="#como">Como funciona</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <div class="mfoot"><a class="btn solid" data-wa="geral" href="#contato">Chamar no WhatsApp</a><a class="btn" data-ig href="#contato">Instagram</a></div>
+</div>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:min(92svh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:24px;padding-top:clamp(40px,6vw,80px)}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flow{position:absolute;inset:0;width:100%;height:100%;color:var(--areia)}
+.hero.gl .flow,.hero.gl .stage svg{display:none}
+.htext{position:relative;z-index:2;padding-bottom:clamp(8px,3vw,40px)}
+.hero h1{font-size:clamp(50px,7.4vw,104px);line-height:.98;max-width:9.5ch}
+.hero h1 i{font-style:italic}
+.hero .lead{margin-top:22px;font-size:clamp(17px,1.5vw,19px);max-width:34ch;color:var(--ink2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stage{position:relative;z-index:1;height:min(70svh,620px);display:grid;place-items:center;pointer-events:none}
+.stage svg{width:min(78%,440px);height:auto;color:var(--tij);filter:drop-shadow(0 18px 18px rgba(31,30,28,.18))}
+.meta{position:absolute;z-index:2;right:max(5vw,18px);bottom:22px;text-align:right}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0;gap:0}.stage{order:2;height:300px;margin-top:-6px}.htext{order:1;padding-bottom:0}.meta{display:none}}
+</style>
+<section class="hero band" id="inicio" aria-labelledby="h1">
+  <svg class="flow" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 800" id="flow"></svg>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="htext">
+    <h1 id="h1">Peças que nascem de <i>um fio só.</i></h1>
+    <p class="lead">A fio imprime objetos em 3D aqui em Imbituba, camada por camada: brinquedos, fidgets e peças sob medida pra tua ideia.</p>
+    <div class="cta"><a class="btn solid" href="#produtos">Ver os produtos</a><a class="btn ghost" data-wa="orcamento" href="#contato">Pedir orçamento</a></div>
+  </div>
+  <div class="stage" id="stage"><svg viewBox="0 0 40 40" class="sym" stroke-width="3.4" aria-hidden="true"><path d="M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31"/></svg></div>
+</section>
+
+<style>
+.ticker{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:16px 0;font:400 clamp(22px,2.6vw,30px)/1 'Instrument Serif',serif}
+.ticker div{display:inline-flex;gap:34px;padding-right:34px;animation:tick 38s linear infinite}
+.ticker span{display:inline-flex;align-items:center;gap:34px}
+.ticker svg{color:var(--tij)}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" id="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:34px}
+.phead p{max-width:44ch;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
+.card{--lx:50%;--ly:30%;--lo:0;position:relative;display:flex;flex-direction:column;background:var(--areia);border-radius:22px;overflow:hidden;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--lx) var(--ly),rgba(255,250,242,.28),transparent 60%);opacity:var(--lo);transition:opacity .4s}
+.card[hidden]{display:none}
+.ph{position:relative;aspect-ratio:5/4;display:grid;place-items:center;padding:26px;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 9px,var(--line) 9px 10px)}
+.ph img{will-change:transform;position:absolute;inset:26px;width:calc(100% - 52px);height:calc(100% - 52px);object-fit:contain;filter:drop-shadow(0 16px 14px rgba(31,30,28,.22));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:translateY(-8px) scale(1.04) rotate(-2deg)}
+.badge{position:absolute;left:14px;top:14px;background:var(--bg);color:var(--ink);font:500 13px/1 'DM Sans',sans-serif;padding:8px 12px;border-radius:999px}
+.badge.soon{background:var(--tij);color:var(--onT)}
+.soonart{width:58%;color:var(--tij);opacity:.9}
+.info{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;flex:1;background:var(--bg);margin:0 8px 8px;border-radius:16px}
+.info h3{font-size:30px}
+.info .d{color:var(--ink2);font-size:15.5px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px}
+.price{font:400 30px/1 'Instrument Serif',serif;white-space:nowrap}
+.cores{font-size:14px;color:var(--ink2)}
+.row .btn{min-height:46px;padding:0 16px;font-size:14.5px}
+.custom{background:var(--tij);color:var(--onT)}
+.custom .ph{background:repeating-linear-gradient(0deg,transparent 0 9px,rgba(247,242,234,.18) 9px 10px)}
+.custom .info{background:transparent}.custom .info .d{color:rgba(247,242,234,.85)}
+.custom .btn{border-color:var(--onT);color:var(--onT)}.custom .price{font-size:24px}
+</style>
+<section class="band" id="produtos" aria-labelledby="hp">
+  <div class="wrap">
+    <div class="phead"><h2 id="hp">O que já sai<br>da impressora</h2><p>Pronta entrega ou feita na hora do pedido. Toca em “Pedir” e a conversa no WhatsApp já abre com o nome da peça.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note" id="gnote" style="margin-top:20px">Algumas fotos mostram a peça impressa em outra cor; as cores disponíveis estão em cada produto.</p>
+  </div>
+</section>
+
+<style>
+.wave{display:block;width:100%;height:56px;color:var(--ink);overflow:hidden;margin-bottom:-1px}
+.wave svg{width:200%;height:100%;animation:wv 16s linear infinite}
+@keyframes wv{to{transform:translateX(-50%)}}
+.sm{background:var(--ink);color:var(--bg)}
+.sm .grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:center}
+.sm h2 i{color:var(--tij);font-style:italic}
+.sm p.t{margin-top:20px;max-width:46ch;color:color-mix(in srgb,var(--bg) 78%,transparent);font-size:17.5px}
+.ideas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ideas li{border:1.5px solid color-mix(in srgb,var(--bg) 22%,transparent);border-radius:16px;padding:16px 18px;transition:background .3s,border-color .3s}
+.ideas li:hover{background:color-mix(in srgb,var(--bg) 8%,transparent);border-color:var(--tij)}
+.ideas b{display:block;font:400 25px/1.1 'Instrument Serif',serif;margin-bottom:4px}
+.ideas span{font-size:14.5px;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.sm .btn.ghost{color:var(--bg)}.sm .btn.ghost:hover{background:var(--bg);color:var(--ink)}
+@media (max-width:820px){.sm .grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.ideas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wave" aria-hidden="true"><svg viewBox="0 0 2400 56" preserveAspectRatio="none"><path fill="currentColor" d="M0 30 C150 0 450 60 600 30 S1050 0 1200 30 S1650 60 1800 30 S2250 0 2400 30 V56 H0Z"/></svg></div>
+<section class="band sm" id="sob-medida" aria-labelledby="hs">
+  <div class="wrap grid2">
+    <div id="smtxt">
+      <h2 id="hs">Tem uma ideia? A gente <i>desenha e imprime.</i></h2>
+      <p class="t">Peça que quebrou e não se acha pra comprar, presente com nome, suporte do tamanho exato, um rabisco no papel. Manda foto ou referência no WhatsApp e a gente responde com preço e prazo antes de começar.</p>
+      <div class="cta"><a class="btn solid" data-wa="orcamento" href="#contato">Pedir orçamento</a><a class="btn ghost" href="#como">Ver como funciona</a></div>
+    </div>
+    <ul class="ideas" id="ideas" aria-label="Ideias do que dá pra pedir">
+      <li><b>Reposição</b><span>Aquela peça que quebrou e ninguém vende.</span></li>
+      <li><b>Presentes</b><span>Com nome, data ou o tema de quem vai ganhar.</span></li>
+      <li><b>Suportes</b><span>Organizadores e encaixes na medida certa.</span></li>
+      <li><b>Miniaturas</b><span>Colecionáveis e peças de decoração.</span></li>
+      <li><b>Chaveiros</b><span>Pra marca, evento ou lembrancinha.</span></li>
+      <li><b>Tua ideia</b><span>Se dá pra imprimir, a gente conversa.</span></li>
+    </ul>
+  </div>
+</section>
+<div class="wave" aria-hidden="true" style="transform:scaleY(-1)"><svg viewBox="0 0 2400 56" preserveAspectRatio="none" style="animation-direction:reverse"><path fill="currentColor" d="M0 30 C150 0 450 60 600 30 S1050 0 1200 30 S1650 60 1800 30 S2250 0 2400 30 V56 H0Z"/></svg></div>
+
+<style>
+.how .wrap{max-width:920px}
+.how h2{margin-bottom:46px}
+.path{position:relative}
+#route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#route .base{stroke:var(--line);stroke-width:7;fill:none;stroke-linecap:round}
+#route .ink{stroke:var(--tij);stroke-width:7;fill:none;stroke-linecap:round}
+#route circle{fill:var(--tij)}
+#route .nz{fill:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:0 clamp(40px,7vw,80px) 46px}
+.steps li:nth-child(even){direction:rtl}.steps li:nth-child(even)>*{direction:ltr}
+.n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--areia);font:400 28px/1 'Instrument Serif',serif}
+.steps h3{font-size:clamp(27px,3vw,34px);margin-top:6px}
+.steps p{color:var(--ink2);margin-top:6px;max-width:52ch}
+.steps li:nth-child(even) .txt{text-align:right}.steps li:nth-child(even) p{margin-left:auto}
+@media (max-width:600px){.steps li,.steps li:nth-child(even){direction:ltr;padding:0 20px 40px 34px}.steps li:nth-child(even) .txt{text-align:left}.steps li:nth-child(even) p{margin-left:0}}
+</style>
+<section class="band how" id="como" aria-labelledby="hc">
+  <div class="wrap">
+    <h2 id="hc">Do teu pedido até a tua mão, num fio só</h2>
+    <div class="path">
+      <svg id="route" aria-hidden="true"></svg>
+      <ol class="steps" id="steps">
+        <li><span class="n">1</span><div class="txt"><h3>Escolhe ou imagina</h3><p>Uma peça do catálogo, ou uma ideia tua: foto, desenho, medida, referência.</p></div></li>
+        <li><span class="n">2</span><div class="txt"><h3>Chama a gente</h3><p>No WhatsApp ou no direct do Instagram. A mensagem já vai pronta pelos botões do site.</p></div></li>
+        <li><span class="n">3</span><div class="txt"><h3>Recebe preço e prazo</h3><p>A gente responde com o valor, a cor e quanto tempo a impressão leva.</p></div></li>
+        <li><span class="n">4</span><div class="txt"><h3>Confirma o pedido</h3><p>Tudo combinado, a peça entra na fila da impressora.</p></div></li>
+        <li><span class="n">5</span><div class="txt"><h3>Imprime e entrega</h3><p>Camada por camada, conferida e embalada. Entrega em mão em Imbituba ou envio, como for combinado.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--areia)}
+.about .grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.about p.t{font:400 clamp(26px,2.8vw,36px)/1.25 'Instrument Serif',serif;margin-top:22px;text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.facts div{padding:18px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--ink2)}
+.facts dd{margin:4px 0 0;font:400 26px/1.15 'Instrument Serif',serif}
+.care{margin-top:24px;display:flex;gap:14px;align-items:flex-start;background:var(--bg);border-radius:18px;padding:18px 20px}
+.care svg{flex:none;color:var(--tij)}
+@media (max-width:820px){.about .grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="sobre" aria-labelledby="ha">
+  <div class="wrap grid2">
+    <div>
+      <h2 id="ha">Uma impressora, um fio e cuidado em cada camada</h2>
+      <p class="t">A fio é uma marca pequena de Imbituba. Cada peça é impressa uma de cada vez e passa pela nossa mão antes de ir pra tua: a gente confere o encaixe, tira as rebarbas e embala com carinho.</p>
+    </div>
+    <div>
+      <dl class="facts">
+        <div><dt>Material</dt><dd>PLA</dd></div>
+        <div><dt>Impressora</dt><dd>Bambu Lab A1</dd></div>
+        <div><dt>Onde</dt><dd>Imbituba, SC</dd></div>
+        <div><dt>Atendimento</dt><dd>WhatsApp e Instagram</dd></div>
+      </dl>
+      <div class="care"><svg width="30" height="30" viewBox="0 0 40 40" class="sym" stroke-width="3.4" aria-hidden="true"><path d="M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31"/></svg><p>Cuidado com a peça: o PLA amolece no calor. Deixa longe do sol forte e do carro quente.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ig .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,70px);align-items:center}
+.ig p.t{color:var(--ink2);margin:16px 0 26px;max-width:36ch}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.strip a{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;display:grid;place-items:center;padding:14%;text-decoration:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.strip a:nth-child(3n+1){background:var(--areia)}.strip a:nth-child(3n+2){background:var(--salv)}.strip a:nth-child(3n){background:var(--tij)}
+.strip a:hover{transform:translateY(-4px) rotate(-1deg)}
+.strip img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(31,30,28,.25))}
+@media (max-width:820px){.ig .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ig" aria-labelledby="hi">
+  <div class="wrap">
+    <div>
+      <h2 id="hi">As peças de perto, no Instagram</h2>
+      <p class="t">Bastidores da impressora, peças novas e encomendas que saíram daqui. Segue pra ver o que vem na próxima camada.</p>
+      <a class="btn ghost" data-ig href="#contato"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span class="ighandle">@fio.objetos3d</span></a>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--tij);color:var(--onT);text-align:left}
+.contact h2{font-size:clamp(46px,7vw,96px);max-width:12ch}
+.contact .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact .btn{border-color:var(--onT);color:var(--onT)}
+.contact .btn.solid{background:var(--onT);color:#8F3818}
+.contact .btn:hover{background:#1F1E1C;border-color:#1F1E1C;color:var(--onT)}
+.lines{display:flex;flex-direction:column;gap:12px}
+.lines .note{color:rgba(247,242,234,.85)}
+footer{background:#1F1E1C;color:#F2EDE4;padding:30px max(5vw,18px) calc(30px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .brand{color:#F2EDE4;font-size:28px}
+footer a{color:#F2EDE4}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:#1F1E1C;color:#F2EDE4;display:grid;place-items:center;box-shadow:0 8px 24px rgba(31,30,28,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.fab:hover{transform:scale(1.08) rotate(-6deg)}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--tij);animation:ping 2.8s ease-out infinite}
+@keyframes ping{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+@media (max-width:820px){.contact .cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:759px){html.fio .contact{padding-bottom:150px}}
+</style>
+<section class="band contact" id="contato" aria-labelledby="hx">
+  <div class="wrap cols">
+    <h2 id="hx">Vamos imprimir a tua peça?</h2>
+    <div class="lines" id="clines">
+      <a class="btn solid" data-wa="geral" href="#contato"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Chamar no WhatsApp</a>
+      <a class="btn" data-ig href="#contato">Seguir no Instagram</a>
+      <p class="note">WhatsApp <span class="wanum"></span> · Instagram <span class="ighandle">@fio.objetos3d</span> · Imbituba, SC</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <span class="brand"><svg width="30" height="30" viewBox="0 0 40 40" class="sym" stroke-width="3.2" aria-hidden="true" style="color:#D2643A"><path d="M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31"/></svg>fio</span>
+  <span class="note" style="color:#B9B1A4">Objetos impressos em 3D · Imbituba, SC · © 2026</span>
+  <a href="#inicio">Voltar ao topo ↑</a>
+</footer>
+<a class="fab" data-wa="geral" href="#contato" aria-label="Conversar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ====== CONFIGURAÇÃO: muda aqui ====== */
+const CONFIG={
+  whats:'554898081162',            // número com 55 + DDD, só dígitos
+  whatsTexto:'+55 48 98081-162',   // como o número aparece escrito no site
+  insta:'fio.objetos3d'
+};
+/* ====== PRODUTOS: adicionar, editar ou remover é só mexer nesta lista ======
+   preco: número (19.9) ou null pra "sob consulta"; img: arquivo em img/ ou null; status: 'em-breve' opcional */
+const PRODUTOS=[
+  {id:'lancador',nome:'Lançador de hélice',cat:'Brinquedos',desc:'Puxa a régua e a hélice sobe até uns 6 metros. Sem pilha, sem tomada.',preco:19.9,cores:'Preto',img:'img/lancador.webp'},
+  {id:'bonequinho',nome:'Bonequinho fidget',cat:'Sensoriais',desc:'Articulado, uns 7 cm. Mexe, dobra, gira: difícil largar.',preco:24.9,cores:'Preto ou branco',img:'img/bonequinho.webp'},
+  {id:'cubo',nome:'Cubo infinito',cat:'Sensoriais',desc:'Abre, gira, fecha e começa de novo. Cabe na palma da mão.',preco:19.9,cores:'Preto',img:'img/cubo.webp'},
+  {id:'piao',nome:'Pião lançador',cat:'Brinquedos',desc:'Encaixa o pião, puxa a cremalheira e solta: ele sai girando.',preco:19.9,cores:'Cores sob consulta',img:'img/piao.webp'},
+  {id:'ovo',nome:'Ovo de dragão articulado',cat:'Sensoriais',desc:'Escamas que giram e se encaixam. As fotos da peça chegam logo.',preco:29.9,cores:'Preto ou branco',img:null,status:'em-breve'}
+];
+const INSTA_FOTOS=[['img/helice.webp','Hélice do lançador'],['img/bonequinho-34.webp','Bonequinho fidget de lado'],['img/cubo-aberto.webp','Cubo infinito aberto'],['img/piao-pecas.webp','Peças do pião lançador'],['img/lancador-pecas.webp','Peças do lançador de hélice'],['img/cubo.webp','Cubo infinito fechado']];
+/* ===================================== */
+
+const SYM='M9 11 H31 A4.5 4.5 0 0 1 31 20 H9 A4.5 4.5 0 0 0 9 29 H31';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v==null?'Sob consulta':'R$ '+v.toFixed(2).replace('.',',');
+const wa=msg=>'https://wa.me/'+CONFIG.whats+'?text='+encodeURIComponent(msg);
+const IG='https://www.instagram.com/'+CONFIG.insta+'/';
+const MSG={geral:'Olá! Vim pelo site da fio e queria tirar uma dúvida.',orcamento:'Olá! Gostaria de solicitar um orçamento para uma impressão 3D personalizada.'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+function links(root){
+  root.querySelectorAll('[data-wa]').forEach(a=>{const k=a.dataset.wa;a.href=wa(MSG[k]||k);a.target='_blank';a.rel='noopener'});
+  root.querySelectorAll('[data-ig]').forEach(a=>{a.href=IG;a.target='_blank';a.rel='noopener'});
+}
+document.querySelectorAll('.wanum').forEach(e=>e.textContent=CONFIG.whatsTexto);
+document.querySelectorAll('.ighandle').forEach(e=>e.textContent='@'+CONFIG.insta);
+
+/* ticker */
+const tk=Array(2).fill(['Impresso em 3D','Feito em Imbituba','Peças sob medida','Um fio de cada vez']).flat();
+document.getElementById('tick').innerHTML=tk.map(t=>`<span>${esc(t)}<svg width="26" height="26" viewBox="0 0 40 40" class="sym" stroke-width="3.6"><path d="${SYM}"/></svg></span>`).join('');
+
+/* catálogo */
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+const cats=['Todos',...new Set(PRODUTOS.map(p=>p.cat)),'Personalizados'];
+chips.innerHTML=cats.map((c,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+const card=p=>{
+  const soon=p.status==='em-breve';
+  const msg=soon?`Olá! Vi o ${p.nome} no site e queria ser avisado quando estiver disponível.`:`Olá! Encontrei o produto ${p.nome} no site e gostaria de saber mais informações sobre ele.`;
+  const art=p.img?`<img src="${esc(p.img)}" alt="${esc(p.nome)}" loading="lazy" decoding="async" width="400" height="320">`:`<svg class="soonart sym" viewBox="0 0 40 40" stroke-width="3" aria-hidden="true"><path d="${SYM}"/></svg>`;
+  return `<article class="card" data-c="${esc(p.cat)}"><div class="ph">${art}<span class="badge${soon?' soon':''}">${soon?'Em breve':esc(p.cat)}</span></div>
+  <div class="info"><h3>${esc(p.nome)}</h3><p class="d">${esc(p.desc)}</p><p class="cores">${esc(p.cores)}</p>
+  <div class="row"><span class="price">${soon?'':brl(p.preco)}</span><a class="btn solid" data-wa="${esc(msg)}" href="#contato">${soon?'Me avisa':'Pedir'}</a></div></div></article>`;
+};
+grid.innerHTML=PRODUTOS.map(card).join('')+`<article class="card custom" data-c="Personalizados"><div class="ph"><svg class="soonart sym" viewBox="0 0 40 40" stroke-width="3" aria-hidden="true" style="color:#F7F2EA"><path d="${SYM}"/></svg><span class="badge">Personalizados</span></div>
+  <div class="info"><h3>A peça que tu imaginar</h3><p class="d">Peças exclusivas, adaptações e projetos do zero. Manda a ideia que a gente orça.</p>
+  <div class="row"><span class="price">Sob orçamento</span><a class="btn" data-wa="orcamento" href="#contato">Pedir</a></div></div></article>`;
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const c=b.dataset.c;grid.querySelectorAll('.card').forEach(k=>k.hidden=!(c==='Todos'||k.dataset.c===c))});
+document.getElementById('strip').innerHTML=INSTA_FOTOS.map(([s,a])=>`<a data-ig href="#contato" aria-label="${esc(a)}, ver no Instagram"><img src="${esc(s)}" alt="${esc(a)}" loading="lazy" decoding="async"></a>`).join('');
+links(document);
+
+/* topo e menu */
+const top=document.getElementById('top'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
+const onScroll=()=>top.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)document.getElementById('close').focus();else burger.focus()};
+burger.onclick=()=>setMenu(true);document.getElementById('close').onclick=()=>setMenu(false);
+menu.addEventListener('click',e=>{if(e.target.closest('nav a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open'))setMenu(false)});
+const hideLoad=()=>document.getElementById('load').classList.add('out');
+setTimeout(hideLoad,reduce.matches?0:1100);
+
+/* linhas de camada estáticas (fallback) */
+const flow=document.getElementById('flow');
+flow.innerHTML=Array.from({length:22},(_,i)=>{const y=30+i*36,a=10+((i*37)%17);
+  return `<path d="M-20 ${y} C 200 ${y-a} 400 ${y+a} 600 ${y} S 1000 ${y-a} 1220 ${y}" fill="none" stroke="currentColor" stroke-width="2"/>`}).join('');
+
+/* como funciona: caminho em serpentina */
+const route=document.getElementById('route'),steps=document.getElementById('steps');
+let rlen=0,rpath=null,rink=null,rnz=null;
+function drawRoute(){
+  const box=steps.getBoundingClientRect(),W=box.width,li=[...steps.children];if(!li.length)return;
+  const narrow=W<600,pad=narrow?10:Math.max(18,Math.min(48,W*.05));
+  const ys=li.map(l=>{const r=l.getBoundingClientRect();return r.bottom-box.top-20});
+  let d='';
+  if(narrow){d=`M${pad} 6 V${ys[ys.length-1]}`}
+  else{const L=pad,R=W-pad;let x0=L;d=`M${L} ${ys[0]}`;
+    ys.forEach((y,i)=>{const x1=i%2?L:R;d+=` H${x1}`;if(i<ys.length-1){const r=(ys[i+1]-y)/2;d+=` A${r} ${r} 0 0 ${i%2?0:1} ${x1} ${ys[i+1]}`}})}
+  route.setAttribute('viewBox',`0 0 ${W} ${box.height}`);
+  route.innerHTML=`<path class="base" d="${d}"/><path class="ink" d="${d}"/>${narrow?'':''}<circle class="nz" r="9"/>`;
+  rpath=route.querySelector('.ink');rnz=route.querySelector('.nz');rlen=rpath.getTotalLength();
+  rpath.style.strokeDasharray=rlen;progress();
+}
+function progress(){
+  if(!rpath)return;const r=steps.getBoundingClientRect(),vh=innerHeight;
+  let t=reduce.matches?1:Math.min(1,Math.max(0,(vh*.7-r.top)/(r.height)));
+  rpath.style.strokeDashoffset=rlen*(1-t);const p=rpath.getPointAtLength(rlen*t);rnz.setAttribute('cx',p.x);rnz.setAttribute('cy',p.y);
+}
+const roR=new ResizeObserver(drawRoute);roR.observe(steps);
+addEventListener('scroll',progress,{passive:true});
+
+/* ====== HERO 3D ====== */
+const hero=document.getElementById('inicio'),canvas=document.getElementById('bg'),stage=document.getElementById('stage');
+const weak=(navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2||(navigator.connection&&navigator.connection.saveData);
+let gl=null;try{gl=window.THREE&&!weak&&(canvas.getContext('webgl2')||canvas.getContext('webgl'))}catch(e){gl=null}
+if(gl){
+  const T=THREE,probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+  const css=n=>{probe.style.color='var('+n+')';const m=getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0];return new T.Color(m[0]/255,m[1]/255,m[2]/255)};
+  const ren=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:false});
+  const small=innerWidth<760;ren.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));ren.autoClear=false;
+  if('outputEncoding' in ren)ren.outputEncoding=T.sRGBEncoding;
+  hero.classList.add('gl');
+  /* fundo: linhas de camada fluindo como PLA derretido */
+  const bgScene=new T.Scene(),bgCam=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  const U={t:{value:0},res:{value:new T.Vector2(1,1)},m:{value:new T.Vector2()},cBg:{value:new T.Color()},cLn:{value:new T.Color()},cAc:{value:new T.Color()}};
+  const mat=new T.ShaderMaterial({uniforms:U,extensions:{derivatives:true},vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`precision highp float;uniform float t;uniform vec2 res,m;uniform vec3 cBg,cLn,cAc;
+  vec2 h(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(dot(h(i),f),dot(h(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h(i+vec2(0,1)),f-vec2(0,1)),dot(h(i+1.),f-1.),u.x),u.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.03+7.1;a*=.5;}return v;}
+  void main(){vec2 p=gl_FragCoord.xy/res.y*1.6;
+    vec2 q=vec2(fb(p+.04*t),fb(p+vec2(5.2,1.3)-.035*t));
+    float f=fb(p+1.7*q+m*.25+vec2(0.,.02*t));
+    float b=f*16.;float d=abs(fract(b)-.5)/max(fwidth(b),1e-4);
+    float ln=1.-clamp(d-.6,0.,1.);
+    vec3 c=mix(cBg,cLn,ln*.6);
+    c=mix(c,cAc,smoothstep(.28,.55,f)*.10);
+    gl_FragColor=vec4(c,1.);}`});
+  bgScene.add(new T.Mesh(new T.PlaneGeometry(2,2),mat));
+  /* objeto: o símbolo da fio como um filamento */
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,10);
+  const pts=[],P=(x,y)=>pts.push(new T.Vector3((x-20)/10,-(y-20)/10,0));
+  const line=(x0,x1,y,k)=>{for(let i=0;i<=k;i++)P(x0+(x1-x0)*i/k,y)};
+  const arc=(cx,cy,r,a0,a1,k)=>{for(let i=1;i<k;i++){const a=a0+(a1-a0)*i/k;P(cx+r*Math.cos(a),cy+r*Math.sin(a))}};
+  line(9,31,11,18);arc(31,15.5,4.5,-Math.PI/2,Math.PI/2,16);line(31,9,20,18);arc(9,24.5,4.5,-Math.PI/2,-3*Math.PI/2,16);line(9,31,29,18);
+  pts.forEach((v,i)=>v.z=Math.sin(i*.21)*.05);
+  const curve=new T.CatmullRomCurve3(pts,false,'centripetal');
+  const SEG=420,RAD=20,geo=new T.TubeGeometry(curve,SEG,.17,RAD,false);
+  const fil=new T.MeshStandardMaterial({color:css('--tij'),roughness:.42,metalness:.05});
+  const tube=new T.Mesh(geo,fil),grp=new T.Group();grp.add(tube);
+  const capG=new T.SphereGeometry(.17,24,16),c0=new T.Mesh(capG,fil),c1=new T.Mesh(capG,fil);c0.position.copy(curve.getPointAt(0));grp.add(c0,c1);
+  const glow=new T.Mesh(new T.SphereGeometry(.24,24,16),new T.MeshBasicMaterial({color:0xffb27a,transparent:true,opacity:.55}));grp.add(glow);
+  const nozzle=new T.Mesh(new T.ConeGeometry(.22,.5,24),new T.MeshStandardMaterial({color:0x2a2825,roughness:.35,metalness:.6}));nozzle.rotation.x=Math.PI;grp.add(nozzle);
+  const sh=document.createElement('canvas');sh.width=sh.height=128;const sx=sh.getContext('2d'),gr=sx.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(31,30,28,.32)');gr.addColorStop(1,'rgba(31,30,28,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+  const shadow=new T.Mesh(new T.PlaneGeometry(3.6,1.1),new T.MeshBasicMaterial({map:new T.CanvasTexture(sh),transparent:true,depthWrite:false}));shadow.position.set(0,-1.75,-.4);grp.add(shadow);
+  scene.add(grp);
+  scene.add(new T.HemisphereLight(0xfff4e6,0x8a7d6c,.9));
+  const key=new T.DirectionalLight(0xffffff,.95);key.position.set(-3,4,6);scene.add(key);
+  const rim=new T.DirectionalLight(0xffc9a8,.6);rim.position.set(4,-1,-4);scene.add(rim);
+  const colors=()=>{U.cBg.value.copy(css('--bg'));U.cLn.value.copy(css('--areia'));U.cAc.value.copy(css('--tij'));fil.color.copy(css('--tij')).convertSRGBToLinear()};colors();
+  new MutationObserver(colors).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colors);
+  let W=1,H=1,scale=1,visH=1;const base=new T.Vector3(),tipL=curve.getPointAt(1).clone(),rest={x:0,y:0};let start=performance.now();
+  const tipPx=()=>{grp.updateMatrixWorld(true);const v=tipL.clone();tube.localToWorld(v);v.project(cam);return{x:(v.x+1)/2*W,y:(1-v.y)/2*H}};
+  function size(){const r=hero.getBoundingClientRect();W=r.width;H=r.height;ren.setSize(W,H,false);U.res.value.set(W*ren.getPixelRatio(),H*ren.getPixelRatio());cam.aspect=W/H;cam.updateProjectionMatrix();
+    const s=stage.getBoundingClientRect(),cx=(s.left-r.left+s.width/2)/W*2-1,cy=-((s.top-r.top+s.height/2)/H*2-1);
+    const v=new T.Vector3(cx,cy,.5).unproject(cam).sub(cam.position).normalize(),k=-cam.position.z/v.z;grp.position.copy(cam.position).add(v.multiplyScalar(k));
+    const visH=2*Math.tan(cam.fov*Math.PI/360)*cam.position.z,px=Math.min(s.width,s.height)/H*visH;scale=px/3.5;grp.scale.setScalar(scale);base.copy(grp.position);
+    const ro=grp.rotation.clone();grp.rotation.set(.12,0,0);const p=tipPx();rest.x=p.x;rest.y=p.y;grp.rotation.copy(ro);
+    const vh2=2*Math.tan(cam.fov*Math.PI/360)*cam.position.z;
+    window.__fioHero={x:r.left+scrollX+p.x,y:r.top+scrollY+p.y,r:.17*scale*H/vh2,done:start+(reduce.matches?0:3400)};window.__fioHeroD={x:0,y:0};}
+  const roH=new ResizeObserver(size);roH.observe(hero);size();
+  const mouse={x:0,y:0,tx:0,ty:0};
+  addEventListener('pointermove',e=>{mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1},{passive:true});
+  const step=RAD*6;let running=true;
+  const ioH=new IntersectionObserver(es=>{running=es[0].isIntersecting;if(running&&!reduce.matches)requestAnimationFrame(frame)});ioH.observe(hero);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&running&&!reduce.matches)requestAnimationFrame(frame)});
+  function render(now){
+    const t=(now-start)/1000,pr=reduce.matches?1:Math.min(1,Math.max(0,(t-.9)/2.4)),e=1-Math.pow(1-pr,3);
+    geo.setDrawRange(0,Math.max(step,Math.floor(e*SEG)*step));
+    const tip=curve.getPointAt(Math.max(.001,e));c1.position.copy(tip);glow.position.copy(tip);glow.material.opacity=.55*(1-pr);
+    nozzle.position.set(tip.x,tip.y+.45+pr*.6,tip.z+.05);nozzle.material.opacity=1-pr;nozzle.material.transparent=true;nozzle.visible=pr<1;
+    mouse.x+=(mouse.tx-mouse.x)*.05;mouse.y+=(mouse.ty-mouse.y)*.05;
+    grp.rotation.y=mouse.x*.32+Math.sin(t*.5)*.08;grp.rotation.x=mouse.y*.3+.12;grp.rotation.z=Math.sin(t*.35)*.04;
+    grp.position.y=base.y+Math.sin(t*1.1)*.05*scale;
+    if(pr>=1){const q=tipPx();window.__fioHeroD={x:q.x-rest.x,y:q.y-rest.y}}
+    U.t.value=reduce.matches?8:t;U.m.value.set(mouse.x,-mouse.y);
+    ren.clear();ren.render(bgScene,bgCam);ren.clearDepth();ren.render(scene,cam);
+  }
+  function frame(now){if(!running||document.hidden)return;render(now);if(!reduce.matches)requestAnimationFrame(frame)}
+  if(reduce.matches){render(performance.now());new ResizeObserver(()=>render(performance.now())).observe(hero)}else requestAnimationFrame(frame);
+}
+
+/* ====== FIO DA PÁGINA: um filamento 3D que atravessa o site ====== */
+const fineP=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const ptr={x:innerWidth/2,y:innerHeight/2,in:false,down:false,t:0};
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.in=true;ptr.t=performance.now()},{passive:true});
+document.addEventListener('pointerleave',()=>ptr.in=false);
+addEventListener('touchstart',e=>{const t=e.touches[0];ptr.x=t.clientX;ptr.y=t.clientY;ptr.in=true;ptr.t=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];ptr.x=t.clientX;ptr.y=t.clientY;ptr.t=performance.now()},{passive:true});
+addEventListener('touchend',()=>ptr.in=false,{passive:true});
+const loops=[];let rafOn=false;
+const kick=()=>{if(!rafOn&&!document.hidden){rafOn=true;requestAnimationFrame(loop)}};
+function loop(now){rafOn=false;let busy=false;for(const f of loops)busy=f(now)||busy;if(busy)kick()}
+addEventListener('scroll',kick,{passive:true});addEventListener('pointermove',kick,{passive:true});addEventListener('touchmove',kick,{passive:true});addEventListener('resize',kick);
+document.addEventListener('visibilitychange',kick);
+
+let fioOn=false;
+if(hero.classList.contains('gl')&&window.THREE){
+  const T=THREE,cv=document.createElement('canvas');cv.id='fio3d';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  let g2=null;try{g2=cv.getContext('webgl2',{alpha:true,antialias:true})||cv.getContext('webgl',{alpha:true,antialias:true})}catch(e){}
+  if(g2){fioOn=true;document.documentElement.classList.add('fio');document.getElementById('route').style.display='none';
+  const ren=new T.WebGLRenderer({canvas:cv,context:g2,antialias:true,alpha:true});ren.setClearColor(0x000000,0);
+  if('outputEncoding' in ren)ren.outputEncoding=T.sRGBEncoding;
+  const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+  const col=n=>{probe.style.color='var('+n+')';const m=getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0];return new T.Color(m[0]/255,m[1]/255,m[2]/255).convertSRGBToLinear()};
+  const scene=new T.Scene(),cam=new T.OrthographicCamera(0,1,0,-1,-3000,3000);cam.position.z=1500;
+  scene.add(new T.HemisphereLight(0xfff6ea,0x6b6155,.9));
+  const key=new T.DirectionalLight(0xffffff,.85);key.position.set(-300,500,800);scene.add(key);
+  const rim=new T.DirectionalLight(0xffd2b8,.3);rim.position.set(500,-300,-200);scene.add(rim);
+  const U={uT:{value:0},uM:{value:new T.Vector2(-1e5,-1e5)},uV:{value:new T.Vector2()},uA:{value:0},uR:{value:150},uP:{value:0},uI:{value:0},uTD:{value:new T.Vector2()}};
+  const patch=m=>{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 cen;attribute float arc;uniform float uT,uA,uR,uP,uI;uniform vec2 uM,uV,uTD;')
+    .replace('#include <begin_vertex>',`#include <begin_vertex>
+      vec2 c=cen.xy,q=c-uM;float dd=length(q),f=exp(-dd*dd/(2.*uR*uR));
+      vec2 d=-q*.22*f*uP+uV*f;
+      d+=q/(dd+1.)*sin(dd*.05-uT*7.)*uA*f;
+      d+=vec2(sin(-c.y*.006+uT*.9),cos(c.x*.008+uT*.7)*.5)*uI*smoothstep(0.,320.,arc);
+      d+=uTD*(1.-smoothstep(0.,220.,arc));
+      transformed.xy+=d;`)}};
+  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.4,metalness:.05,side:T.DoubleSide});patch(mat);
+  const smat=new T.MeshBasicMaterial({color:0x1f1e1c,transparent:true,opacity:.15,depthWrite:false,side:T.DoubleSide});patch(smat);
+  const grp=new T.Group();scene.add(grp);
+  let geo=new T.BufferGeometry(),mesh=new T.Mesh(geo,mat),shad=new T.Mesh(geo,smat);shad.renderOrder=-1;shad.position.set(6,-10,-80);grp.add(shad,mesh);
+  const cap=new T.Mesh(new T.SphereGeometry(1,20,12),new T.MeshStandardMaterial({roughness:.4,metalness:.05}));grp.add(cap);
+  const noz=new T.Group(),nzM=new T.MeshStandardMaterial({color:0x2a2825,roughness:.35,metalness:.55});
+  const cone=new T.Mesh(new T.ConeGeometry(9,16,24),nzM);cone.rotation.x=Math.PI;noz.add(cone);
+  const body=new T.Mesh(new T.CylinderGeometry(14,14,18,24),nzM);body.position.y=17;noz.add(body);grp.add(noz);
+  let N=0,RH=10,ARC=new Float32Array(0),PM=new Float32Array(0),CX=new Float32Array(0),CY=new Float32Array(0),RR=new Float32Array(0),total=0,drawn=0,maxS=1,W=1,H=1,mob=false,built=false;
+  const $=id=>document.getElementById(id);
+  const R_=el=>{let l=0,t=0,e=el;while(e){l+=e.offsetLeft;t+=e.offsetTop;e=e.offsetParent}const w=el.offsetWidth,h=el.offsetHeight;return{l,t,r:l+w,b:t+h,w,h}};
+  function route(){
+    W=document.documentElement.clientWidth;mob=W<760;const gut=Math.max(W*.05,18),Rx=W-gut/2,Lx=gut/2,P=[],add=(x,y)=>P.push([x,y]);
+    const hr=R_(hero),tk=R_($('ticker')),gd=R_($('grid')),gn=R_($('gnote')),sm=R_($('sob-medida')),st=R_($('steps')),ab=R_($('sobre')),ig=R_(document.querySelector('.ig')),ct=R_($('contato')),cl=R_($('clines'));
+    const h0=window.__fioHero||{x:Rx,y:hr.t+hr.h*.6,r:7};
+    add(h0.x,h0.y);add(h0.x+Math.max(10,Math.min(70,(Rx-h0.x)*.55)),h0.y+4);add(Rx,Math.min(hr.b-40,h0.y+150));
+    add(Rx,tk.b+40);add(Rx,gd.t+40);add(Rx,gd.b-60);
+    const y1=gn.b+50;add(W*.74,y1+6);add(W*.5,y1+18);add(W*.26,y1+12);
+    if(!mob){const tx=R_($('smtxt')),id=R_($('ideas')),gx=(tx.r+id.l)/2;add(gx-60,sm.t-30);add(gx,sm.t+70);add(gx,sm.b-90);add(gx-120,sm.b+10);add(Lx+10,sm.b+70)}
+    else{add(Lx,y1+90);add(Lx,sm.b+40)}
+    const li=[...$('steps').children],ys=li.map(l=>R_(l).b-16);
+    if(!mob){const pad=Math.max(18,Math.min(48,st.w*.05)),A=st.l+pad,B=st.r-pad;
+      add(A-40,ys[0]-90);add(A,ys[0]);
+      ys.forEach((y,i)=>{const x0=i%2?B:A,x1=i%2?A:B;for(let k=1;k<=6;k++)add(x0+(x1-x0)*k/6,y);
+        if(i<ys.length-1){const r=(ys[i+1]-y)/2,cx=x1,cy=y+r,sg=i%2?-1:1;for(let k=1;k<12;k++){const a=-Math.PI/2+Math.PI*k/12;add(cx+sg*r*Math.cos(a),cy+r*Math.sin(a))}}});
+      const ex=ys.length%2?B:A;add(ex+(ex===B?30:-30),ys[ys.length-1]+70);
+      const side=ex===B?Rx:Lx;add(side,ab.t+60);add(side,ab.b-40);add(side,ig.t+40);add(side,ig.b-30);
+    }else{const x=st.l+10;add(x,st.t+6);add(x,ys[ys.length-1]);add(Lx,ab.t+40);add(Lx,ab.b-30);add(Lx,ig.t+60);add(W*.5,ig.b-40);add(Rx,ct.t+30);add(Rx,cl.b+10)}
+    /* final: o símbolo da fio */
+    const u=mob?4:5,X=x=>(mob?W-gut-22*u:cl.l)+(x-9)*u,Y=y=>(mob?cl.b+40:Math.max(ct.t+64,Math.min(cl.t-30-18*u,ct.t+90)))+(y-11)*u;
+    if(mob){add(X(9)-14,Y(11)-34)}else{add(X(9)-50,Y(11)-60)}add(X(9)-18,Y(11)-6);
+    const sl=(x0,x1,y)=>{for(let k=0;k<=8;k++)add(X(x0+(x1-x0)*k/8),Y(y))},sa=(cx,cy,a0,a1)=>{for(let k=1;k<12;k++){const a=a0+(a1-a0)*k/12;add(X(cx+4.5*Math.cos(a)),Y(cy+4.5*Math.sin(a)))}};
+    sl(9,31,11);sa(31,15.5,-Math.PI/2,Math.PI/2);sl(31,9,20);sa(9,24.5,-Math.PI/2,-3*Math.PI/2);sl(9,31,29);
+    return{P,r0:h0.r||7,ct};
+  }
+  function build(){
+    const{P,r0,ct}=route();if(P.length<4)return;
+    const curve=new T.CatmullRomCurve3(P.map(p=>new T.Vector3(p[0],-p[1],0)),false,'centripetal');
+    const L=curve.getLength(),sp=mob?9:6;N=Math.max(8,Math.ceil(L/sp));RH=mob?6:10;
+    const pts=curve.getSpacedPoints(N);N=pts.length;
+    const base=mob?4.5:7.5,cT=col('--tij'),cE=col('--onT'),ctTop=ct.t;
+    const pos=new Float32Array(N*(RH+1)*3),nor=new Float32Array(pos.length),cen=new Float32Array(pos.length),colr=new Float32Array(pos.length),arc=new Float32Array(N*(RH+1));
+    ARC=new Float32Array(N);PM=new Float32Array(N);CX=new Float32Array(N);CY=new Float32Array(N);RR=new Float32Array(N);
+    let s=0,pm=-1e9;
+    for(let i=0;i<N;i++){
+      if(i)s+=pts[i].distanceTo(pts[i-1]);ARC[i]=s;const y=-pts[i].y;pm=Math.max(pm,y);PM[i]=pm;CX[i]=pts[i].x;CY[i]=pts[i].y;
+      const a=pts[Math.max(0,i-1)],b=pts[Math.min(N-1,i+1)];let tx=b.x-a.x,ty=b.y-a.y;const tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
+      const nx=-ty,ny=tx,r=r0+(base-r0)*Math.min(1,s/260);RR[i]=r;
+      const k=Math.min(1,Math.max(0,(y-(ctTop-90))/140)),cr=cT.r+(cE.r-cT.r)*k,cg=cT.g+(cE.g-cT.g)*k,cb=cT.b+(cE.b-cT.b)*k;
+      for(let j=0;j<=RH;j++){const an=Math.PI*j/RH,c=Math.cos(an),sn=Math.sin(an),o=(i*(RH+1)+j)*3;
+        nor[o]=c*nx;nor[o+1]=c*ny;nor[o+2]=sn;pos[o]=pts[i].x+r*nor[o];pos[o+1]=pts[i].y+r*nor[o+1];pos[o+2]=r*sn;
+        cen[o]=pts[i].x;cen[o+1]=pts[i].y;cen[o+2]=0;colr[o]=cr;colr[o+1]=cg;colr[o+2]=cb;arc[i*(RH+1)+j]=s}}
+    const idx=[];for(let i=0;i<N-1;i++)for(let j=0;j<RH;j++){const a=i*(RH+1)+j,b=a+RH+1;idx.push(a,b,a+1,b,b+1,a+1)}
+    const g=new T.BufferGeometry();g.setIndex(idx);g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));
+    g.setAttribute('cen',new T.BufferAttribute(cen,3));g.setAttribute('color',new T.BufferAttribute(colr,3));g.setAttribute('arc',new T.BufferAttribute(arc,1));
+    g.boundingSphere=new T.Sphere(new T.Vector3(),1e7);
+    mesh.geometry=g;shad.geometry=g;geo.dispose();geo=g;total=ARC[N-1];
+    cap.material.color&&cap.material!==mat||(cap.material=new T.MeshStandardMaterial({roughness:.4,metalness:.05}));cap.material.color.copy(col('--tij'));cap.geometry.dispose();cap.geometry=new T.SphereGeometry(base,20,12);
+    U.uR.value=mob?110:150;U.uI.value=reduce.matches||mob?0:2.4;
+    built=true;size();kick();
+  }
+  function size(){W=document.documentElement.clientWidth;H=innerHeight;ren.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:2));ren.setSize(W,H,false);
+    cam.left=0;cam.right=W;cam.top=0;cam.bottom=-H;cam.updateProjectionMatrix();maxS=Math.max(1,document.documentElement.scrollHeight-H)}
+  let tmr=0;const rebuild=()=>{clearTimeout(tmr);tmr=setTimeout(()=>requestAnimationFrame(build),140)};
+  const roF=new ResizeObserver(rebuild);roF.observe(document.body);document.fonts&&document.fonts.ready.then(rebuild);
+  const findI=v=>{let lo=0,hi=N-1;while(lo<hi){const m=(lo+hi+1)>>1;if(PM[m]<=v)lo=m;else hi=m-1}return lo};
+  const atLen=v=>{let lo=0,hi=N-1;while(lo<hi){const m=(lo+hi+1)>>1;if(ARC[m]<=v)lo=m;else hi=m-1}return lo};
+  const F={x:innerWidth/2,y:innerHeight/2,vx:0,vy:0};let lastSY=-1,lx=0,lastT=0;
+  loops.push(now=>{
+    if(!built||document.hidden)return false;
+    const sy=scrollY,hd=window.__fioHero,started=!hd||now>=hd.done;
+    let target=0;if(started){const head=Math.max(sy+H*(mob?.74:.64),hd?hd.y+260:0);target=sy>=maxS-4?total:ARC[findI(head)]}
+    const dt=Math.min(.05,Math.max(.001,(now-(lastT||now))/1000||.016));lastT=now;const sp=(mob?2600:2200)*dt;drawn=reduce.matches?target:drawn+Math.max(-sp*1.8,Math.min(sp,(target-drawn)*(1-Math.exp(-dt*5))));if(Math.abs(target-drawn)<.5)drawn=target;
+    const segs=Math.max(1,atLen(drawn));mesh.geometry.setDrawRange(0,segs*RH*6);
+    /* mola do cursor: inércia e um pouco de sobra antes de assentar */
+    const tx=ptr.x,ty=ptr.y;F.vx+=(tx-F.x)*.075;F.vy+=(ty-F.y)*.075;F.vx*=.8;F.vy*=.8;F.x+=F.vx;F.y+=F.vy;
+    const spd=Math.hypot(F.vx,F.vy),act=ptr.in&&(fineP||now-ptr.t<900);
+    U.uM.value.set(F.x,-(F.y+sy));U.uV.value.set(F.vx*3.2,-F.vy*3.2);
+    U.uP.value+=((act&&!reduce.matches?1:0)-U.uP.value)*.06;
+    U.uA.value+=(Math.min(7,spd*.18)-U.uA.value)*.08;if(reduce.matches){U.uA.value=0;U.uV.value.set(0,0)}
+    const hD=window.__fioHeroD||{x:0,y:0};U.uTD.value.set(hD.x,-hD.y);U.uT.value=now/1000;
+    lx+=((F.x/W-.5)-lx)*.05;key.position.x=-300+lx*700;shad.position.x=6-lx*10;
+    grp.position.y=sy;
+    const i=segs,tip=i<N?i:N-1,done=drawn>=total-1;cap.position.set(CX[tip],CY[tip],0);cap.scale.setScalar(RR[tip]/(mob?4.5:7.5));cap.visible=drawn>0;
+    noz.visible=drawn>0&&!done&&!reduce.matches;noz.position.set(CX[tip],CY[tip]+RR[tip]+16,20);
+    ren.render(scene,cam);
+    const moving=Math.abs(target-drawn)>.5||spd>.05||Math.abs(U.uP.value-(act?1:0))>.01||U.uA.value>.05||sy!==lastSY||(U.uI.value>0)||(hD.x||hD.y);
+    lastSY=sy;return moving&&!reduce.matches;
+  });
+  addEventListener('resize',()=>{size();rebuild()});
+  }else cv.remove();
+}
+
+/* ====== MICROINTERAÇÕES: cartões, botões magnéticos, entradas e profundidade ====== */
+const doAnim=!reduce.matches;
+if(doAnim){
+  document.documentElement.classList.add('anim');
+  const rvs=[...document.querySelectorAll('.phead,.chips,.card,.sm h2,.sm p.t,.sm .cta,.ideas li,.how h2,.steps li,.about h2,.about p.t,.facts,.care,.ig h2,.ig p.t,.contact h2,#clines')];
+  rvs.forEach(el=>{el.classList.add('rv');const p=el.parentElement,i=[...p.children].indexOf(el);el.style.transitionDelay=(Math.min(i,5)*70)+'ms'});
+  const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  rvs.forEach(el=>ioR.observe(el));
+}
+const tilts=new Map();
+if(fineP&&doAnim){
+  grid.addEventListener('pointermove',e=>{const k=e.target.closest('.card');if(!k)return;const r=k.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    let s=tilts.get(k);if(!s){s={rx:0,ry:0,tx:0,ty:0,img:k.querySelector('.ph img,.ph svg')};tilts.set(k,s)}
+    s.tx=-(py-.5)*9;s.ty=(px-.5)*11;k.style.setProperty('--lx',px*100+'%');k.style.setProperty('--ly',py*100+'%');k.style.setProperty('--lo',1)});
+  grid.addEventListener('pointerout',e=>{const k=e.target.closest('.card');if(k&&!k.contains(e.relatedTarget)){const s=tilts.get(k);if(s){s.tx=0;s.ty=0}k.style.setProperty('--lo',0)}});
+  /* botões magnéticos */
+  const mags=[...document.querySelectorAll('.btn,.fab,.chip')].map(el=>({el,x:0,y:0,vx:0,vy:0}));
+  loops.push(()=>{let busy=false;
+    for(const m of mags){const r=m.el.getBoundingClientRect();let tx=0,ty=0;
+      if(r.bottom>-50&&r.top<innerHeight+50&&ptr.in){const cx=r.left+r.width/2,cy=r.top+r.height/2,dx=ptr.x-cx,dy=ptr.y-cy;
+        if(Math.abs(dx)<r.width/2+40&&Math.abs(dy)<r.height/2+40){tx=Math.max(-10,Math.min(10,dx*.22));ty=Math.max(-8,Math.min(8,dy*.3))}}
+      m.vx+=(tx-m.x)*.16;m.vy+=(ty-m.y)*.16;m.vx*=.72;m.vy*=.72;m.x+=m.vx;m.y+=m.vy;
+      if(Math.abs(m.x)+Math.abs(m.y)+Math.abs(m.vx)+Math.abs(m.vy)>.05){m.el.style.translate=m.x.toFixed(2)+'px '+m.y.toFixed(2)+'px';busy=true}else if(m.el.style.translate){m.el.style.translate='';}}
+    for(const[k,s]of tilts){s.rx+=(s.tx-s.rx)*.11;s.ry+=(s.ty-s.ry)*.11;
+      k.style.transform=`perspective(900px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg)`;
+      if(s.img)s.img.style.translate=`${(s.ry*1.6).toFixed(1)}px ${(-s.rx*1.6).toFixed(1)}px`;
+      if(Math.abs(s.rx-s.tx)+Math.abs(s.ry-s.ty)>.02)busy=true;else if(!s.tx&&!s.ty){k.style.transform='';tilts.delete(k)}}
+    return busy});
+}
+/* profundidade na rolagem: o texto do topo e as fotos do Instagram andam em velocidades diferentes */
+if(doAnim){
+  const htext=document.querySelector('.htext'),tiles=[...document.querySelectorAll('.strip a')];
+  loops.push(()=>{const sy=scrollY,vh=innerHeight;
+    if(sy<vh*1.2)htext.style.transform=`translate3d(0,${(sy*.22).toFixed(1)}px,0)`;
+    tiles.forEach((t,i)=>{const r=t.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80)return;const k=(r.top+r.height/2-vh/2)*(i%3===1?-.05:.03);t.style.translate=`0 ${k.toFixed(1)}px`});
+    return false});
+}
+kick();
+}
+</script>
+</body>
+</html>
